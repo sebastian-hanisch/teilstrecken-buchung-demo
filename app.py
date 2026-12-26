@@ -96,7 +96,7 @@ In einem **Zug mit mehreren Halten** (oder einem **Hotel mit Mehrnacht-Aufenthal
 Die Demo fragt: **Was kostet es, Buchungen in der Reihenfolge ihres Eingangs anzunehmen, welche Regel holt den Verlust zurück, und wie genau muss die Prognose der Nachfrage sein?**
 Verglichen werden die **Annahme nach Eingang**, ein **Bid-Price** (Schattenpreis je Teilstrecke), einmal gerechnet und je Periode neu, jeweils an der **exakten Rechnung** (Dynamische Programmierung über alle Belegungen) gemessen.
 
-Nachfrage und Preise sind Zufallsmodelle, keine Buchungsdaten. Weiter unten: die **Belegung** eines Beispielzuges, drei **Kernfragen**, sechs **Experimente** mit vorgerechneten Messreihen und die Expander
+Die Nachfrage ist ein Zufallsmodell, die Preise sind fest vorgegeben; beides sind keine Buchungsdaten. Weiter unten: die **Belegung** eines Beispielzuges, drei **Kernfragen**, sechs **Experimente** mit vorgerechneten Messreihen und die Expander
 **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **📐 Mathematische Formulierung** und **🚧 Wo die Annahmen enden**. Wer es ohne Fachwörter lesen will, öffnet **💬 In einfachen Worten**.
 """
 )
@@ -339,7 +339,7 @@ hat zu den Kapazitätsbedingungen die Dualvariablen $\pi_\ell \ge 0$ (Schattenpr
 with st.expander("🚧 Wo die Annahmen enden"):
     st.markdown(
         """
-- **Nachfrage, Preise und Buchungszeit** sind Zufallsmodelle mit gesetzten Parametern (Last, α, Buchungszeit), nicht an Buchungsdaten kalibriert. Die Prozentzahlen gelten für diese Modelle, nicht für echte Bahnen oder Hotels.
+- **Nachfrage, Preise und Buchungszeit** sind gesetzt: Die Nachfrage ist ein Zufallsmodell, die Preise sind fest (10 · Länge^α), Last, α und Buchungszeit sind Parameter. Nichts davon ist an Buchungsdaten kalibriert; die Prozentzahlen gelten für dieses Modell, nicht für echte Bahnen oder Hotels.
 - Es gibt **einen Preis je Produkt**, keine Preisklassen, keine Stornierungen und No-Shows, keine Überbuchung, kein Umbuchen und keine Sitzplatzzuweisung: Geprüft wird die Kapazität je Teilstrecke.
 - Die **exakte Rechnung** ist ein Maßstab für den bestmöglichen Ertrag einer sofort entscheidenden Regel; sie rechnet nur bei kleinen Netzen (hier höchstens """ + f"{_thousands(C.STATES_LIVE_MAX)}" + """ Zustände live).
 - **Bid-Price** ist ein gängiges Verfahren des Revenue Managements in Netzen (Talluri und van Ryzin 1998); hier ist es in der einfachsten Form umgesetzt. Die Aussagen gelten für diese Umsetzung und die gemessenen Zellen, nicht für jede Bid-Price-Variante.
